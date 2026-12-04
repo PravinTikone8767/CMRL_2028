@@ -14,6 +14,20 @@ This project turns raw operational data from Phase 1 into a clean, feature-rich 
 - **`data/processed/`** — cleaned, feature-engineered hourly ridership dataset, ready to feed into a model
 - **`notebooks/01_data_understanding.ipynb`** — the full analysis pipeline
 
+## Key Insights
+
+**Ridership has a clear two-peak pattern** — mornings (7–8 AM) and evenings (5–6 PM) consistently see almost 2x the ridership of the rest of the day. This is exactly the kind of signal a demand model needs to size train frequency correctly for new stations.
+
+![Hourly ridership pattern](assets/hourly_ridership_pattern.png)
+
+**Digital ticketing is taking over** — NCMC card ridership has grown from near-zero in Apr-23 to roughly half of total monthly ridership by 2026, while overall system traffic has grown steadily too. Fare-media planning for Phase 2 stations needs to assume NCMC-first, not token/QR-first.
+
+![Monthly ridership and NCMC adoption](assets/monthly_trend_ncmc.png)
+
+**Not all Phase 2 stations are equal** — using the catchment features (population density, POIs, bus connectivity), the benchmark model predicts some upcoming stations like Adyar Junction and Greenways Road will see 2–3x the ridership of others. That's a direct input for where CMRL should prioritize feeder-bus routes and parking first.
+
+![Top 10 Phase 2 stations by predicted ridership](assets/phase2_predicted_ridership.png)
+
 ## How it was built
 
 1. **Data Understanding** — audited every raw file: schema, dtypes, row counts, date coverage
@@ -36,4 +50,3 @@ This project turns raw operational data from Phase 1 into a clean, feature-rich 
 - Build a simple dashboard — pick a Phase 2 station, see projected daily ridership with a confidence range
 - Add external signals (weather, nearby events, fuel prices) to sharpen forecast accuracy
 - Reuse the same pipeline for Phase 3 once it's announced
-
